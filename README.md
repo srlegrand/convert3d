@@ -15,7 +15,7 @@ happens on your own computer.
 
 | Format | Needs |
 |---|---|
-| fbx, glb, gltf, obj, abc, usd, usda, usdc, usdz, blend, stl, ply | Blender 4.2+ |
+| fbx, glb, gltf, obj, abc, usd, usda, usdc, usdz, blend, stl, ply, spz, wrl (write only) | Blender 4.2+ |
 | dae, 3ds, x, 3mf, x3d (and ~35 more read-only: lwo, ase, ms3d, md2, md3, ifc, off, smd…) | Assimp |
 | ma, mb | Maya or Aztek |
 | max | 3ds Max (Windows only) |
@@ -108,7 +108,7 @@ This removes the menus, the thumbnailer and convert3d's copy of itself.
 ## Where output goes
 
 - `chair.fbx` → `chair.glb`, in the same folder.
-- Formats with separate texture files (obj, gltf, usda, dae…) go into a folder: `chair_obj/`.
+- Formats with separate texture files (obj, gltf, usda, dae, wrl…) go into a folder: `chair_obj/`.
 - If the input was a zip, multi-file results are zipped: `chair_obj.zip`.
 - Nothing is overwritten. An existing file gets `chair_(2).glb`, then `chair_(3).glb`. `chair (2)` is the same file as `chair`.
 
@@ -159,6 +159,8 @@ convert3d view --no-open chair.fbx      # just print the preview page's path
 - `.max` needs 3ds Max, which is Windows only.
 - `.ma` / `.mb` need Maya or Aztek.
 - Alembic, STL and PLY have no materials, so textures are dropped when converting to them.
+- `.spz` holds Gaussian splats, not meshes. It converts to and from splat `.ply`. Other formats and the preview get a
+  colored point cloud, and an ordinary model can't be turned into `.spz`.
 
 ## Troubleshooting
 

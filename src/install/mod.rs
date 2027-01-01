@@ -42,7 +42,11 @@ pub fn install(tools: &Tools) -> Result<()> {
         formats::all().filter(|f| f.menu && f.write.iter().any(|t| usable(&t))).collect();
     let mut inputs: Vec<&'static str> =
         formats::all().filter(|f| !f.read.is_empty()).map(|f| f.ext).collect();
-    let thumbnails = formats::all().filter(|f| f.read.iter().any(|t| usable(&t))).map(|f| f.ext).collect();
+    // Blender's renderers skip loose points, so a splat thumbnail would be blank.
+    let thumbnails = formats::all()
+        .filter(|f| f.ext != "spz" && f.read.iter().any(|t| usable(&t)))
+        .map(|f| f.ext)
+        .collect();
     inputs.push("zip");
     let spec = MenuSpec { exe, targets, inputs, thumbnails };
 

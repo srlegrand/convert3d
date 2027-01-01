@@ -64,7 +64,7 @@
       <div class="scroll">
         <table>
           <tr><th>Formats</th><th>Needs</th></tr>
-          <tr><td>fbx, glb, gltf, obj, abc, usd, usda, usdc, usdz, blend, stl, ply</td><td>Blender 4.2 or newer</td></tr>
+          <tr><td>fbx, glb, gltf, obj, abc, usd, usda, usdc, usdz, blend, stl, ply, spz, wrl (write only)</td><td>Blender 4.2 or newer</td></tr>
           <tr><td>dae, 3ds, x, 3mf, x3d, and about 35 read-only formats (lwo, ase, ms3d, md2, md3, ifc, off, smd...)</td><td>Assimp</td></tr>
           <tr><td>ma, mb</td><td>Maya or Aztek</td></tr>
           <tr><td>max</td><td>3ds Max (Windows only)</td></tr>
@@ -217,6 +217,11 @@ convert3d install</code></pre>
         <p>Alembic, STL and PLY cannot hold materials, so textures are dropped when converting to them.
           For other formats, keep the textures next to the model or convert the zip they came in,
           so convert3d can find them.</p>
+      </details>
+      <details>
+        <summary>Converting to .spz fails</summary>
+        <p><code>.spz</code> holds Gaussian splats, not meshes, so only a splat <code>.ply</code> can become one.
+          From <code>.spz</code>, <code>.ply</code> keeps the whole splat; other formats get a colored point cloud.</p>
       </details>
       <details>
         <summary>.max, .ma or .mb will not convert</summary>

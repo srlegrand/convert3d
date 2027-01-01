@@ -138,6 +138,8 @@ pub static FORMATS: &[Format] = &[
     fmt("blend", "Blender", &[B], &[B], None, true),
     fmt("stl", "STL", &[B, A], &[B], None, true),
     fmt("ply", "PLY", &[B, A], &[B], None, true),
+    fmt("spz", "Gaussian Splat", &[B], &[B], None, true),
+    fmt("wrl", "VRML 2.0", &[], &[B], None, true),
     fmt("dae", "Collada", &[A], &[A], Some("collada"), true),
     fmt("3ds", "3D Studio", &[A], &[A], Some("3ds"), true),
     fmt("x", "DirectX", &[A], &[A], Some("x"), true),
